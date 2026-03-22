@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackWise - Login / Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-only">
+  <div class="login-container">
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="showTab('login')">Login</button>
+      <button class="tab-btn" onclick="showTab('register')">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form active">
+      <h2>👋 Welcome Back</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUsername" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required />
+      </div>
+      <button type="submit" class="btn">Login 🚀</button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="auth-form" style="display: none;">
+      <h2>🎉 Create New Account</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="registerUsername" required />
+      </div>
+      <div class="form-group">
+        <label>Email (Optional)</label>
+        <input type="email" id="registerEmail" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="registerPassword" required minlength="6" />
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="registerConfirmPassword" required />
+      </div>
+      <button type="submit" class="btn btn-success">Register & Login 🚀</button>
+    </form>
+
+    <p class="login-hint">
+      Demo: Use <strong>admin/admin123</strong> or register new account!
+    </p>
+  </div>
+
+  <script>
+    // Tab switching
+    function showTab(tabName) {
+      document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      
+      if (tabName === 'login') {
+        document.getElementById('loginForm').classList.add('active');
+        document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+      } else {
+        document.getElementById('registerForm').classList.add('active');
+        document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+      }
+    }
+
+    // Login handler
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      
+      if (username && password) {
+        // Save user data
+        localStorage.setItem('trackwise_user', username);
+        localStorage.setItem(`trackwise_${username}_password`, btoa(password)); // Simple hash for demo
+        localStorage.setItem(`trackwise_${username}_registered`, 'true');
+        
+        showSuccess('Login successful! Redirecting...', 'index.html');
+      } else {
+        showError('Please enter both username and password');
+      }
+    });
+
+    // Register handler
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('registerUsername').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const password = document.getElementById('registerPassword').value;
+      const confirmPassword = document.getElementById('registerConfirmPassword').value;
+      
+      // Validation
+      if (!username || !password) {
+        showError('Please fill all required fields');
+        return;
+      }
+      
+      if (password.length < 6) {
+        showError('Password must be at least 6 characters');
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        showError('Passwords do not match');
+        return;
+      }
+      
+      // Check if user already exists
+      if (localStorage.getItem(`trackwise_${username}_registered`)) {
+        showError('Username already exists! Try login or use different username');
+        return;
+      }
+      
+      // Save new user
+      localStorage.setItem('trackwise_user', username);
+      localStorage.setItem(`trackwise_${username}_password`, btoa(password));
+      localStorage.setItem(`trackwise_${username}_email`, email);
+      localStorage.setItem(`trackwise_${username}_registered`, 'true');
+      
+      showSuccess('Registration successful! Redirecting...', 'index.html');
+    });
+
+    // Utility functions
+    function showSuccess(message, redirectUrl) {
+      const container = document.querySelector('.login-container');
+      const successMsg = document.createElement('div');
+      successMsg.className = 'alert alert-success';
+      successMsg.textContent = message;
+      container.appendChild(successMsg);
+      
+      setTimeout(() => {
+        window.location.href = redirectUrl;
+      }, 1500);
+    }
+
+    function showError(message) {
+      const container = document.querySelector('.login-container');
+      const errorMsg = document.createElement('div');
+      errorMsg.className = 'alert alert-error';
+      errorMsg.textContent = message;
+      container.appendChild(errorMsg);
+      
+      setTimeout(() => {
+        errorMsg.remove();
+      }, 4000);
+    }
+
+    // Demo users for testing
+    if (!localStorage.getItem('trackwise_admin_registered')) {
+      localStorage.setItem('trackwise_admin_password', btoa('admin123'));
+      localStorage.setItem('trackwise_admin_email', 'admin@trackwise.com');
+      localStorage.setItem('trackwise_admin_registered', 'true');
+    }
+  </script>
+</body>
+</html>

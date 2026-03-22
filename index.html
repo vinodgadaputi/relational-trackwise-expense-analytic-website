@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackWise - Expense Analytics</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- User Info -->
+  <div class="user-info" id="userInfo" style="display: none;">
+    Welcome, <span id="currentUser"></span> 
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Main App -->
+  <div class="app" id="mainApp" style="display: none;">
+    <header>
+      <h1>TrackWise</h1>
+      <p id="userGreeting">Expense Analytics Platform</p>
+    </header>
+
+    <nav class="navbar">
+      <a href="#" class="nav-link active" data-view="dashboard">Dashboard</a>
+      <a href="#" class="nav-link" data-view="add-expense">Add Expense</a>
+      <a href="#" class="nav-link" data-view="analytics">Analytics</a>
+      <a href="#" class="nav-link" data-view="expenses">Expenses</a>
+    </nav>
+
+    <main class="main-content">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="section-view active">
+        <h2>Dashboard</h2>
+        <div class="month-selector">
+          <label>Select Month: </label>
+          <select id="monthFilter">
+            <option value="all">All Months</option>
+          </select>
+        </div>
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <h3 id="totalAmount">₹0.00</h3>
+            <p>Total Expenses</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="totalCount">0</h3>
+            <p>Expenses Count</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="monthlyTotal">₹0.00</h3>
+            <p>Selected Month</p>
+          </div>
+        </div>
+        <div class="budget-section">
+          <h3>Budget Progress (₹5000)</h3>
+          <div class="budget-bar">
+            <div class="bar-inner" id="budgetBarInner" style="width:0%">0%</div>
+          </div>
+          <button id="clearAllBtn" class="btn btn-danger">🗑️ Clear All Expenses</button>
+        </div>
+      </section>
+
+      <!-- Add Expense Section -->
+      <section id="add-expense" class="section-view">
+        <form id="expenseForm" class="form-grid">
+          <div>
+            <label>Amount (₹)</label>
+            <input type="number" name="amount" id="amount" step="0.01" min="0" required />
+          </div>
+          <div>
+            <label>Category</label>
+            <select name="category" id="category" required>
+              <option value="" disabled selected>Select Category</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Travel">Travel</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Health">Health</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label>Date</label>
+            <input type="date" name="date" id="date" required />
+          </div>
+          <div>
+            <label>Description</label>
+            <textarea name="description" id="description" placeholder="Optional details..."></textarea>
+          </div>
+          <button type="submit">Add Expense 🚀</button>
+        </form>
+
+        <div class="expense-list">
+          <h2>Recent Expenses</h2>
+          <ul id="recentExpenses"></ul>
+          <p id="noExpensesMessage" class="no-data">No expenses yet. Add one above!</p>
+        </div>
+      </section>
+
+      <!-- Analytics Section -->
+      <section id="analytics" class="section-view">
+        <h2>Analytics</h2>
+        <div class="charts-grid">
+          <div>
+            <h3>Category Breakdown (Pie)</h3>
+            <canvas id="categoryChart"></canvas>
+          </div>
+          <div>
+            <h3>Spending by Category (Bar)</h3>
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expenses Section -->
+      <section id="expenses" class="section-view">
+        <h2>All Expenses</h2>
+        <div class="search-controls">
+          <input type="text" id="searchDescription" placeholder="🔍 Search by description..." />
+          <select id="filterCategory">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <ul id="expensesList"></ul>
+        <p id="noExpensesFound" class="no-data">No expenses match your filters.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

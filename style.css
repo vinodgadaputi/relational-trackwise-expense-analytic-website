@@ -1,0 +1,288 @@
+/* Reset & Base Styles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+  line-height: 1.6; color: #333; 
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
+  min-height: 100vh; padding: 10px; 
+}
+
+/* Login Page Specific */
+.login-only { 
+  display: flex; align-items: center; justify-content: center; 
+  min-height: 100vh; padding: 20px; 
+}
+
+/* Login Overlay/Modal */
+.login-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+  background: rgba(0,0,0,0.5); display: flex; align-items: center; 
+  justify-content: center; z-index: 1000; padding: 20px;
+}
+
+/* Login/Register Container */
+.login-container { 
+  width: 90%; max-width: 400px; background: white; 
+  padding: 2rem; border-radius: 1rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+}
+
+/* Main App Container */
+.app { 
+  max-width: 1400px; margin: 0 auto; padding: 0 10px; 
+}
+
+/* Typography */
+.login-form h2, .login-container h2, .auth-form h2 { 
+  text-align: center; margin-bottom: 1.5rem; color: #333; 
+}
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { 
+  display: block; font-weight: 600; color: #555; margin-bottom: 0.5rem; 
+}
+.form-group input, .form-grid input, .form-grid select, .form-grid textarea { 
+  width: 100%; padding: 0.75rem; border: 2px solid #e1e5e9; 
+  border-radius: 0.5rem; font-size: 1rem; transition: border-color 0.3s; 
+}
+.form-group input:focus, .form-grid input:focus, .form-grid select:focus, 
+.form-grid textarea:focus { 
+  outline: none; border-color: #007bff; box-shadow: 0 0 0 3px rgba(0,123,255,0.1); 
+}
+
+/* Buttons */
+.btn { 
+  width: 100%; padding: 1rem; background: linear-gradient(135deg, #28a745, #20c997); 
+  color: white; border: none; border-radius: 0.5rem; font-size: 1.1rem; 
+  font-weight: 600; cursor: pointer; transition: all 0.3s; 
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(40,167,69,0.4); }
+.btn-danger { background: linear-gradient(135deg, #dc3545, #c82333); }
+.btn-danger:hover { box-shadow: 0 6px 20px rgba(220,53,69,0.4); }
+
+/* User Info Bar */
+.user-info { 
+  position: fixed; top: 10px; right: 10px; background: #007bff; color: white; 
+  padding: 0.5rem 1rem; border-radius: 20px; font-weight: 500; z-index: 100; 
+}
+.user-info button { 
+  background: none; border: none; color: white; margin-left: 0.5rem; 
+  cursor: pointer; font-size: 0.9rem; 
+}
+.user-info button:hover { text-decoration: underline; }
+
+/* Header */
+header { 
+  text-align: center; margin-bottom: 2rem; padding-top: 70px; 
+}
+header h1 { 
+  font-size: clamp(1.8rem, 5vw, 2.5rem); 
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+  margin-bottom: 0.5rem; 
+}
+header p { color: #666; font-size: clamp(1rem, 3vw, 1.1rem); }
+
+/* Navigation */
+.navbar { 
+  display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; 
+  justify-content: center; 
+}
+.nav-link { 
+  padding: 0.75rem 1rem; background: #007bff; color: white; 
+  text-decoration: none; border-radius: 0.5rem; font-weight: 500; 
+  transition: all 0.3s ease; box-shadow: 0 2px 10px rgba(0,123,255,0.3); 
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+.nav-link:hover { 
+  background: #0056b3; transform: translateY(-2px); 
+  box-shadow: 0 4px 15px rgba(0,123,255,0.4); 
+}
+.nav-link.active { 
+  background: #28a745; box-shadow: 0 4px 20px rgba(40,167,69,0.4); 
+}
+
+/* Main Content & Sections */
+.main-content { 
+  display: flex; gap: 2rem; flex-wrap: wrap; padding-bottom: 2rem; 
+}
+.section-view { 
+  display: none; background: white; padding: 1.5rem; border-radius: 1rem; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1); flex: 1; min-width: 0; 
+}
+.section-view.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn { 
+  from { opacity: 0; transform: translateY(10px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}
+
+/* Expense Form */
+.form-grid { 
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  gap: 1.5rem; max-width: 800px; margin: 0 auto 2rem auto; 
+}
+.form-grid label { 
+  font-weight: 600; color: #555; margin-bottom: 0.5rem; display: block; 
+}
+.form-grid textarea { 
+  grid-column: 1 / -1; min-height: 80px; resize: vertical; 
+}
+.form-grid button { 
+  grid-column: 1 / -1; padding: 1rem; background: linear-gradient(135deg, #28a745, #20c997); 
+  color: white; border: none; border-radius: 0.5rem; font-size: 1.1rem; 
+  font-weight: 600; cursor: pointer; transition: all 0.3s; 
+  box-shadow: 0 4px 15px rgba(40,167,69,0.3); 
+}
+.form-grid button:hover { 
+  transform: translateY(-2px); box-shadow: 0 6px 20px rgba(40,167,69,0.4); 
+}
+
+/* Expense List */
+.expense-list h2 { margin-bottom: 1rem; color: #333; }
+.expense-list ul { list-style: none; }
+.expense-list li { 
+  padding: 1.5rem; border: 1px solid #e1e5e9; margin-bottom: 1rem; 
+  border-radius: 0.75rem; background: #f8f9fa; transition: all 0.3s; 
+}
+.expense-list li:hover { 
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1); transform: translateY(-2px); 
+}
+
+/* Dashboard Stats */
+.dashboard-stats { 
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+  gap: 1.5rem; margin-bottom: 2rem; 
+}
+.stat-card { 
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; 
+  padding: 1.5rem; border-radius: 1rem; text-align: center; 
+  box-shadow: 0 8px 25px rgba(102,126,234,0.3); 
+}
+.stat-card h3 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 0.5rem; }
+.stat-card p { opacity: 0.9; font-size: 0.9rem; }
+
+/* Budget Section */
+.budget-section {
+  background: white; padding: 1.5rem; border-radius: 1rem; 
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-top: 1rem;
+}
+.budget-bar { 
+  height: 1.5rem; background: #e1e5e9; border-radius: 1rem; 
+  overflow: hidden; margin-top: 1rem; 
+}
+.bar-inner { 
+  height: 100%; background: linear-gradient(90deg, #28a745, #ffc107); 
+  display: flex; align-items: center; padding-left: 1rem; color: white; 
+  font-weight: 600; transition: width 0.5s ease; border-radius: 1rem; 
+}
+
+/* Search Controls */
+.search-controls { 
+  display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; 
+}
+.search-controls input, .search-controls select { 
+  flex: 1; min-width: 200px; padding: 0.75rem; border: 2px solid #e1e5e9; 
+  border-radius: 0.5rem; 
+}
+
+/* Charts */
+canvas { 
+  max-height: 350px; width: 100% !important; border-radius: 0.75rem; 
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+}
+.charts-grid { 
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  gap: 2rem; 
+}
+
+/* Utility Classes */
+.no-data { text-align: center; color: #666; font-style: italic; padding: 3rem; }
+.delete-btn { 
+  background: #dc3545; color: white; border: none; padding: 0.25rem 0.5rem; 
+  border-radius: 4px; cursor: pointer; margin-left: 0.5rem; font-size: 0.8rem;
+}
+.month-selector { margin-bottom: 1rem; }
+.month-selector select { 
+  padding: 0.5rem; border: 2px solid #e1e5e9; border-radius: 0.5rem; 
+}
+.login-hint { 
+  text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem; 
+}
+.login-hint a { color: #007bff; text-decoration: none; }
+.login-hint a:hover { text-decoration: underline; }
+
+/* Authentication Tabs */
+.auth-tabs {
+  display: flex; margin-bottom: 1.5rem; background: #f8f9fa; 
+  border-radius: 0.5rem; overflow: hidden;
+}
+.tab-btn {
+  flex: 1; padding: 0.75rem 1rem; border: none; background: transparent; 
+  color: #666; font-weight: 500; cursor: pointer; transition: all 0.3s;
+}
+.tab-btn.active { background: #007bff; color: white; }
+.auth-form { display: none; animation: fadeIn 0.3s ease; }
+.auth-form.active { display: block; }
+.auth-form h2 { margin-bottom: 1.5rem; text-align: center; }
+
+/* Alerts */
+.alert {
+  padding: 0.75rem 1rem; margin: 1rem 0; border-radius: 0.5rem; 
+  font-weight: 500; 
+}
+.alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+/* Ultra-Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .main-content { gap: 1rem; }
+  .charts-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  body { padding: 5px; }
+  .login-container { padding: 1.5rem; margin: 10px; }
+  .app { padding: 0 5px; }
+  .user-info { 
+    position: static; text-align: center; margin-bottom: 1rem; 
+    padding: 0.75rem; border-radius: 0.5rem; 
+  }
+  header { padding-top: 50px; margin-bottom: 1rem; }
+  .navbar { 
+    flex-direction: column; gap: 0.75rem; align-items: stretch; 
+    max-width: 400px; margin: 0 auto 1.5rem auto;
+  }
+  .main-content { flex-direction: column; gap: 1rem; }
+  .section-view { padding: 1rem; min-width: auto; }
+  .form-grid { 
+    grid-template-columns: 1fr; gap: 1rem; 
+  }
+  .search-controls { 
+    flex-direction: column; gap: 0.75rem; 
+  }
+  .search-controls input, .search-controls select { 
+    min-width: 100%; 
+  }
+  .dashboard-stats { 
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 1rem; 
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container { padding: 1rem; margin: 5px; }
+  .section-view { padding: 1rem; margin: 5px; }
+  header h1 { font-size: 1.8rem; }
+  .navbar { gap: 0.5rem; }
+  .nav-link { padding: 0.75rem; text-align: center; font-size: 0.95rem; }
+  .stat-card { padding: 1rem; }
+  .expense-list li { padding: 1rem; }
+  canvas { max-height: 250px; }
+}
+
+/* High DPI/Retina Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .section-view, .stat-card, canvas { 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+  }
+}
